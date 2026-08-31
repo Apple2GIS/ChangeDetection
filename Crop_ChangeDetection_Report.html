@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การเปลี่ยนชนิดพืช 2015–2024</title>
+<meta name="description" content="วิเคราะห์การเปลี่ยนแปลงพื้นที่เพาะปลูกข้าว อ้อย ข้าวโพด มันสำปะหลัง และพืชอื่น ๆ ของประเทศไทย ปี 2015-2024 จากชั้นข้อมูล change detection ความละเอียด 50 เมตร">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="การเปลี่ยนชนิดพืช 2015-2024">
+<meta property="og:description" content="วิเคราะห์การเปลี่ยนแปลงพื้นที่เพาะปลูกข้าว อ้อย ข้าวโพด มันสำปะหลัง และพืชอื่น ๆ ของประเทศไทย ปี 2015-2024 จากชั้นข้อมูล change detection ความละเอียด 50 เมตร">
+<meta property="og:locale" content="th_TH">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --page:#f2f2ec; --panel:#fcfcfb; --panel-2:#f7f7f2;
+  --ink:#141510; --ink-2:#54544c; --ink-3:#8a897f;
+  --rule:#e2e1d8; --rule-strong:#c8c7bb; --axis:#c3c2b7;
+  --accent:#5b6342;
+  --pos:#006300; --neg:#b23a2f;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4;
+  --seq-0:#f0efec; --seq-1:#cde2fb; --seq-2:#9ec5f4; --seq-3:#6da7ec;
+  --seq-4:#3987e5; --seq-5:#256abf; --seq-6:#184f95; --seq-7:#0d366b;
+  --on-seq-hi:#ffffff;
+  --shadow:0 1px 2px rgba(20,21,16,.05), 0 8px 24px -18px rgba(20,21,16,.4);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --page:#0e0f0d; --panel:#1a1a19; --panel-2:#212120;
+    --ink:#f3f3ea; --ink-2:#c3c2b7; --ink-3:#898781;
+    --rule:#2c2c2a; --rule-strong:#3d3d39; --axis:#383835;
+    --accent:#aab48b;
+    --pos:#0ca30c; --neg:#e07a6c;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181;
+    --seq-0:#262623; --seq-1:#184f95; --seq-2:#256abf; --seq-3:#2a78d6;
+    --seq-4:#3987e5; --seq-5:#6da7ec; --seq-6:#9ec5f4; --seq-7:#cde2fb;
+    --on-seq-hi:#0c1a2b;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 8px 24px -18px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --page:#0e0f0d; --panel:#1a1a19; --panel-2:#212120;
+  --ink:#f3f3ea; --ink-2:#c3c2b7; --ink-3:#898781;
+  --rule:#2c2c2a; --rule-strong:#3d3d39; --axis:#383835;
+  --accent:#aab48b;
+  --pos:#0ca30c; --neg:#e07a6c;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181;
+  --seq-0:#262623; --seq-1:#184f95; --seq-2:#256abf; --seq-3:#2a78d6;
+  --seq-4:#3987e5; --seq-5:#6da7ec; --seq-6:#9ec5f4; --seq-7:#cde2fb;
+  --on-seq-hi:#0c1a2b;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 8px 24px -18px rgba(0,0,0,.9);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--page); color:var(--ink);
+  font-family:"IBM Plex Sans Thai","Segoe UI",system-ui,sans-serif;
+  font-size:15px; line-height:1.72; margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px; margin:0 auto; padding:0 28px 96px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums}
+
+header.mast{padding:64px 0 30px; border-bottom:2px solid var(--ink)}
+.eyebrow{font-size:11.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 18px}
+h1{
+  font-family:"Noto Serif Thai",Georgia,serif; font-weight:700;
+  font-size:clamp(32px,5vw,54px); line-height:1.28; letter-spacing:-.005em;
+  margin:0 0 20px; text-wrap:balance; max-width:20ch;
+}
+.standfirst{font-size:17.5px; color:var(--ink-2); max-width:64ch; margin:0 0 28px}
+.mast-meta{display:flex; flex-wrap:wrap; gap:6px 30px; font-size:12.5px; color:var(--ink-3); padding-top:20px; border-top:1px solid var(--rule)}
+.mast-meta b{color:var(--ink-2); font-weight:500}
+
+section{padding:54px 0 0}
+.sec-head{margin-bottom:24px}
+h2{font-family:"Noto Serif Thai",Georgia,serif; font-weight:600; font-size:clamp(22px,2.8vw,30px); line-height:1.38; margin:0 0 10px; text-wrap:balance}
+h3{font-size:15px; font-weight:600; margin:0 0 6px}
+.lede{color:var(--ink-2); max-width:66ch; margin:0}
+p{margin:0 0 14px; max-width:68ch}
+p:last-child{margin-bottom:0}
+
+.kpis{display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:34px}
+.kpi{background:var(--panel); border:1px solid var(--rule); border-radius:3px; padding:16px 16px 15px; box-shadow:var(--shadow); position:relative; overflow:hidden}
+.kpi::before{content:""; position:absolute; inset:0 auto 0 0; width:3px; background:var(--c)}
+.kpi .k-name{font-size:13.5px; font-weight:600; margin:0}
+.kpi .k-sub{font-size:11px; color:var(--ink-3); margin:0 0 12px; letter-spacing:.04em; font-family:"IBM Plex Mono",monospace}
+.kpi .k-val{font-size:25px; font-weight:500; line-height:1.1; letter-spacing:-.02em; font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums}
+.kpi .k-unit{font-size:11.5px; color:var(--ink-3); margin-left:5px; font-family:"IBM Plex Sans Thai",sans-serif}
+.kpi .k-delta{margin-top:10px; font-size:12.5px; color:var(--ink-3); display:flex; flex-wrap:wrap; gap:2px 8px}
+.kpi .k-delta .d{font-weight:600; font-family:"IBM Plex Mono",monospace}
+.up{color:var(--pos)} .down{color:var(--neg)}
+
+figure{margin:26px 0 0; background:var(--panel); border:1px solid var(--rule); border-radius:3px; box-shadow:var(--shadow); padding:22px 22px 18px}
+figcaption{font-size:12.5px; color:var(--ink-3); margin-top:14px; padding-top:12px; border-top:1px solid var(--rule); max-width:88ch; line-height:1.65}
+figcaption b{color:var(--ink-2); font-weight:500}
+.fig-title{font-size:14px; font-weight:600; margin:0 0 2px}
+.fig-sub{font-size:12.5px; color:var(--ink-3); margin:0 0 16px; max-width:74ch}
+svg{display:block; width:100%; height:auto; overflow:visible}
+.chart-host{position:relative}
+.scroll-x{overflow-x:auto}
+
+.legend{display:flex; flex-wrap:wrap; gap:6px 20px; margin:0 0 16px; font-size:12.5px; color:var(--ink-2)}
+.legend span{display:inline-flex; align-items:center; gap:7px}
+.swatch{width:11px; height:11px; border-radius:2px; background:var(--c); flex:none}
+
+.tip{position:absolute; pointer-events:none; opacity:0; transform:translate(-50%,-100%); background:var(--panel); color:var(--ink); border:1px solid var(--rule-strong); border-radius:3px; padding:9px 11px; font-size:12px; line-height:1.65; box-shadow:0 6px 22px -10px rgba(0,0,0,.5); z-index:20; min-width:158px; transition:opacity .09s ease}
+.tip.on{opacity:1}
+.tip .t-h{font-weight:600; font-size:12.5px; margin-bottom:5px; padding-bottom:5px; border-bottom:1px solid var(--rule)}
+.tip .t-r{display:flex; align-items:center; gap:14px; justify-content:space-between; white-space:nowrap}
+.tip .t-r .l{display:flex; align-items:center; gap:7px; color:var(--ink-2)}
+.tip .t-r .v{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums}
+.dot{width:8px;height:8px;border-radius:2px;background:var(--c);flex:none}
+
+.ctl{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 18px; align-items:center}
+.ctl .ctl-lab{font-size:11.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); margin-right:6px; font-weight:600}
+.ctl button{font:inherit; font-size:12.5px; padding:4px 12px; border-radius:2px; cursor:pointer; background:transparent; color:var(--ink-2); border:1px solid var(--rule-strong); font-variant-numeric:tabular-nums; font-family:"IBM Plex Mono",monospace}
+.ctl button:hover{background:var(--panel-2); color:var(--ink)}
+.ctl button[aria-pressed="true"]{background:var(--ink); color:var(--panel); border-color:var(--ink)}
+.ctl button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+.sm-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:8px 20px}
+.sm h4{font-size:13px; font-weight:600; margin:0; display:flex; align-items:center; gap:7px}
+.sm .sm-fig{font-size:11.5px; color:var(--ink-3); margin:2px 0 8px; font-family:"IBM Plex Mono",monospace}
+
+.tbl-scroll{overflow-x:auto; margin-top:26px; border:1px solid var(--rule); border-radius:3px; background:var(--panel); box-shadow:var(--shadow)}
+table{border-collapse:collapse; width:100%; font-size:13px; min-width:700px}
+caption{text-align:left; padding:17px 18px 12px; font-size:14px; font-weight:600}
+.cap-sub{display:block; font-size:12px; color:var(--ink-3); font-weight:400; margin-top:2px}
+#svg-mat{min-width:780px}
+#svg-sk{min-width:940px}
+.sk-note{display:flex; flex-wrap:wrap; gap:6px 22px; font-size:12px; color:var(--ink-3); margin:14px 0 0}
+.sk-note span{display:inline-flex; align-items:center; gap:8px}
+.sk-key{width:26px; height:11px; border-radius:2px; flex:none}
+.sk-key.flow{background:var(--s1); opacity:.62}
+.sk-key.stay{background:var(--s1); opacity:.18}
+.sk-key.seam{background:var(--s1); opacity:.32; clip-path:polygon(0 0,100% 22%,100% 78%,0 100%)}
+th,td{padding:8px 14px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left; position:sticky; left:0; background:var(--panel)}
+thead th{font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); font-weight:600; border-bottom:1px solid var(--rule-strong)}
+tbody td{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td,tbody tr:hover td:first-child{background:var(--panel-2)}
+tfoot td{font-weight:600; border-top:1px solid var(--rule-strong); background:var(--panel-2); border-bottom:none}
+tfoot td:first-child{background:var(--panel-2)}
+.crop-cell{display:inline-flex; align-items:center; gap:8px; font-family:"IBM Plex Sans Thai",sans-serif}
+.diag{color:var(--ink-3)}
+
+.notes{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:3px; margin-top:26px; overflow:hidden}
+.note{background:var(--panel); padding:20px 22px}
+.note h3{display:flex; gap:10px; align-items:baseline}
+.note h3 .tagn{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--accent); font-weight:500; white-space:nowrap}
+.note p{font-size:13.5px; color:var(--ink-2); margin:0; max-width:none}
+
+.takeaways{list-style:none; padding:0; margin:26px 0 0; display:grid; gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:3px; overflow:hidden}
+.takeaways li{background:var(--panel); padding:16px 22px; display:grid; grid-template-columns:112px 1fr; gap:20px; align-items:baseline}
+.takeaways .mark{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--accent); font-weight:500; letter-spacing:.03em}
+.takeaways .body{font-size:14.5px; color:var(--ink-2); line-height:1.7}
+.takeaways .body b{color:var(--ink); font-weight:600}
+
+footer{margin-top:66px; padding-top:22px; border-top:1px solid var(--rule); font-size:12.5px; color:var(--ink-3)}
+footer p{max-width:76ch; margin:0 0 8px}
+
+@media (max-width:980px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .sm-grid{grid-template-columns:repeat(2,1fr); gap:22px}
+  .notes{grid-template-columns:1fr}
+  .takeaways li{grid-template-columns:1fr; gap:2px}
+  .wrap{padding:0 18px 72px}
+}
+@media (max-width:560px){ .kpis{grid-template-columns:1fr} .sm-grid{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<style>
+/* --- standalone-page additions (previously supplied by the Artifact host) --- */
+html{background:var(--page); color-scheme:light}
+@media (prefers-color-scheme: dark){ html:not([data-theme="light"]){color-scheme:dark} }
+html[data-theme="dark"]{color-scheme:dark}
+img{max-width:100%}
+[hidden]{display:none!important}
+::selection{background:var(--accent); color:var(--page)}
+
+.toolbar{
+  display:flex; flex-wrap:wrap; gap:12px 26px; align-items:center; justify-content:space-between;
+  padding:14px 0; margin-bottom:26px; border-bottom:1px solid var(--rule);
+}
+.toolbar .grp{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.toolbar .lab{font-size:11px; letter-spacing:.11em; text-transform:uppercase; color:var(--ink-3); font-weight:600}
+.seg{display:inline-flex; border:1px solid var(--rule-strong); border-radius:2px; overflow:hidden}
+.seg button{
+  font:inherit; font-size:12.5px; padding:4px 13px; cursor:pointer; border:none;
+  background:transparent; color:var(--ink-2); border-right:1px solid var(--rule-strong);
+}
+.seg button:last-child{border-right:none}
+.seg button:hover{background:var(--panel-2); color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink); color:var(--panel)}
+.seg button:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+.linkbtn{
+  font:inherit; font-size:12.5px; padding:4px 13px; cursor:pointer; border-radius:2px;
+  background:transparent; color:var(--ink-2); border:1px solid var(--rule-strong);
+  display:inline-flex; align-items:center; gap:7px;
+}
+.linkbtn:hover{background:var(--panel-2); color:var(--ink)}
+.linkbtn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.linkbtn svg{width:13px; height:13px; display:block; overflow:visible; flex:none}
+
+.skip{position:absolute; left:-9999px; top:0; background:var(--panel); color:var(--ink); padding:10px 16px; z-index:99; border:1px solid var(--rule-strong)}
+.skip:focus{left:12px; top:12px}
+
+.toast{
+  position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(8px);
+  background:var(--ink); color:var(--page); padding:9px 18px; border-radius:3px;
+  font-size:13px; opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease; z-index:80;
+}
+.toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+
+header.mast{padding-top:34px}
+
+@media print{
+  .toolbar,.ctl,.skip,.toast{display:none!important}
+  body{background:#fff; font-size:11pt}
+  .wrap{max-width:none; padding:0}
+  figure,.notes,.takeaways,.tbl-scroll,.kpi{break-inside:avoid; box-shadow:none}
+  header.mast{padding-top:0}
+  table{min-width:0; font-size:9.5pt}
+  .tbl-scroll{overflow:visible}
+  #svg-mat{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){ .toast{transition:none} }
+</style>
+
+</head>
+<body>
+<a class="skip" href="#summary">ข้ามไปยังเนื้อหา</a>
+<div class="wrap">
+<div class="toolbar" role="region" aria-label="เครื่องมือของหน้า">
+  <div class="grp">
+    <span class="lab">ธีม</span>
+    <div class="seg" id="theme-seg" role="group" aria-label="เลือกธีมการแสดงผล">
+      <button type="button" data-theme-set="auto" aria-pressed="true">ตามระบบ</button>
+      <button type="button" data-theme-set="light" aria-pressed="false">สว่าง</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">มืด</button>
+    </div>
+  </div>
+  <div class="grp">
+    <span class="lab">ข้อมูล</span>
+    <button type="button" class="linkbtn" id="dl-year">
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m0 0 3-3m-3 3L5 7"/><path d="M2.5 11.5v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1"/></svg>
+      พื้นที่รายปี (CSV)
+    </button>
+    <button type="button" class="linkbtn" id="dl-mat">
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m0 0 3-3m-3 3L5 7"/><path d="M2.5 11.5v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1"/></svg>
+      เมทริกซ์ (CSV)
+    </button>
+    <button type="button" class="linkbtn" id="do-print">
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6V2.5h7V6"/><rect x="2.5" y="6" width="11" height="5" rx="1"/><path d="M4.5 9.5h7v4h-7z"/></svg>
+      พิมพ์ / PDF
+    </button>
+  </div>
+</div>
+
+
+
+<header class="mast">
+  <p class="eyebrow">Change detection · agri_cd_001_p · 2015–2024</p>
+  <h1>การเปลี่ยนแปลงพื้นที่เพาะปลูกพืชเศรษฐกิจ 2015–2024</h1>
+  <p class="standfirst">อ่านค่าจากตารางคุณลักษณะ (RAT) ของชั้นข้อมูล change detection รายคู่ปี 9 ชุด ครอบคลุมข้าว อ้อย ข้าวโพด มันสำปะหลัง และพืชอื่น ๆ ทั่วประเทศ ที่ความละเอียดจุดภาพ 50 × 50 เมตร</p>
+  <div class="mast-meta">
+    <span>ชุดข้อมูล <b>agri_cd_001_p_2015to2016 … 2023to2024</b></span>
+    <span>จุดภาพ <b>2,500 ตร.ม. (1.5625 ไร่)</b></span>
+    <span>หน่วยรายงาน <b>ไร่</b></span>
+    <span>ระบบพิกัด <b>EPSG:4326</b></span>
+  </div>
+</header>
+
+<section id="summary">
+  <div class="sec-head">
+    <h2>ภาพรวม: ข้าวทรงตัว อ้อยหดตัวหนักที่สุด</h2>
+    <p class="lede">เปรียบเทียบพื้นที่ต้นทาง ปี 2015 กับพื้นที่ปลายทาง ปี 2024 พร้อมอัตราคงสภาพของแต่ละชนิดพืช ซึ่งวัดจากสัดส่วนพื้นที่ที่ไม่เปลี่ยนชนิดพืชในทุกคู่ปีรวมกัน</p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+
+  <ul class="takeaways" id="takeaways"></ul>
+</section>
+
+<section id="area">
+  <div class="sec-head">
+    <h2>องค์ประกอบพื้นที่เพาะปลูกรายปี</h2>
+    <p class="lede">พื้นที่รวมที่ถูกจำแนกในแต่ละปีไม่เท่ากัน (69.4–80.1 ล้านไร่) เพราะขอบเขตหน้ากากพื้นที่เกษตรของแต่ละคู่ปีต่างกัน จึงควรอ่านคู่กับมุมมองสัดส่วน</p>
+  </div>
+  <figure>
+    <p class="fig-title">พื้นที่เพาะปลูกจำแนกตามชนิดพืช 2015–2024</p>
+    <p class="fig-sub">ค่าปี 2015–2023 คือพื้นที่ต้นทางของแต่ละคู่ปี ค่าปี 2024 คือพื้นที่ปลายทางของคู่ปี 2023→2024</p>
+    <div class="ctl">
+      <span class="ctl-lab">มุมมอง</span>
+      <button type="button" data-mode="abs" aria-pressed="true">ล้านไร่</button>
+      <button type="button" data-mode="pct" aria-pressed="false">สัดส่วน %</button>
+    </div>
+    <div class="legend" id="legend-main"></div>
+    <div class="chart-host" id="host-stack">
+      <svg id="svg-stack" viewBox="0 0 1000 400" role="img" aria-label="แผนภูมิแท่งซ้อนแสดงพื้นที่เพาะปลูกจำแนกตามชนิดพืช ปี 2015 ถึง 2024"></svg>
+      <div class="tip" id="tip-stack"></div>
+    </div>
+    <figcaption><b>วิธีอ่าน:</b> ตัวเลขกำกับบนแท่งคือพื้นที่ข้าวซึ่งครองสัดส่วนราวสองในสามถึงสามในสี่ของพื้นที่เกษตรที่จำแนกได้ทุกปี ชนิดพืชอื่นอ่านรายละเอียดได้จากแผนภูมิย่อยถัดไปและตารางข้อมูลท้ายหน้า</figcaption>
+  </figure>
+
+  <figure>
+    <p class="fig-title">แนวโน้มรายชนิดพืช (มาตราส่วนอิสระต่อชนิด)</p>
+    <p class="fig-sub">แต่ละแผนภูมิใช้แกนตั้งของตัวเองเริ่มที่ศูนย์ เพื่อให้เห็นรูปทรงการเปลี่ยนแปลงของพืชที่มีพื้นที่ต่างกันหลายเท่าตัว</p>
+    <div class="sm-grid" id="sm-grid"></div>
+    <figcaption><b>ข้อสังเกต:</b> อ้อยลดระดับแบบขั้นบันไดในช่วง 2017→2018 แล้วไม่กลับไปที่เดิมอีก มันสำปะหลังเป็นรูปตัว U โดยแตะจุดต่ำสุดปี 2020 ก่อนฟื้นตัว ส่วนข้าวโพดและพืชอื่น ๆ แกว่งแรงระหว่างปี ซึ่งส่วนหนึ่งสะท้อนความไม่เสถียรของการจำแนกมากกว่าการเปลี่ยนแปลงจริงในพื้นที่</figcaption>
+  </figure>
+</section>
+
+<section id="rate">
+  <div class="sec-head">
+    <h2>อัตราการเปลี่ยนชนิดพืชรายคู่ปี</h2>
+    <p class="lede">สัดส่วนพื้นที่ที่เปลี่ยนชนิดพืชเทียบกับพื้นที่ที่จำแนกได้ทั้งหมดในคู่ปีนั้น เป็นตัวชี้วัดที่สอดคล้องภายในตัวเอง เพราะเปรียบเทียบจุดภาพชุดเดียวกันสองช่วงเวลา</p>
+  </div>
+  <figure>
+    <p class="fig-title">พื้นที่ที่เปลี่ยนชนิดพืช เป็นร้อยละของพื้นที่จำแนกในคู่ปีนั้น</p>
+    <p class="fig-sub">ค่าเฉลี่ยทั้ง 9 คู่ปีอยู่ที่ 3.8% รวมพื้นที่ที่เปลี่ยนชนิดพืชสะสม 24.5 ล้านไร่-ครั้ง</p>
+    <div class="chart-host" id="host-rate">
+      <svg id="svg-rate" viewBox="0 0 1000 300" role="img" aria-label="แผนภูมิแท่งแสดงอัตราการเปลี่ยนชนิดพืชรายคู่ปี"></svg>
+      <div class="tip" id="tip-rate"></div>
+    </div>
+    <figcaption><b>ต้องระวัง:</b> การกระโดดขึ้นเป็น 10.7% ในคู่ปี 2022→2023 สูงกว่าค่าปกติของช่วงก่อนหน้าราวสามถึงเก้าเท่า ก่อนสรุปว่าเป็นการปรับเปลี่ยนการเพาะปลูกจริง ควรตรวจสอบว่ามีการเปลี่ยนแบบจำลองจำแนก แหล่งภาพ หรือเกณฑ์ตัดสินในปีนั้นหรือไม่</figcaption>
+  </figure>
+</section>
+
+<section id="sankey">
+  <div class="sec-head">
+    <h2>แผนภาพการไหลของพื้นที่เพาะปลูก</h2>
+    <p class="lede">แต่ละคอลัมน์คือหนึ่งปี ความสูงของแท่งคือสัดส่วนพื้นที่ของชนิดพืชนั้นในปีนั้น เส้นสายที่พาดระหว่างคอลัมน์คือพื้นที่ที่ไหลจากชนิดพืชหนึ่งไปอีกชนิดหนึ่ง สีของสายไหลตามชนิดพืชต้นทาง</p>
+  </div>
+  <figure>
+    <p class="fig-title">การไหลของพื้นที่เพาะปลูกรายปี 2015–2024</p>
+    <p class="fig-sub">ทุกคอลัมน์ปรับให้สูงเท่ากันเป็น 100% ของพื้นที่ที่จำแนกได้ในปีนั้น เพื่อตัดผลของขอบเขตหน้ากากที่ไม่เท่ากันออกไป</p>
+    <div class="ctl">
+      <span class="ctl-lab">แสดง</span>
+      <button type="button" data-sk-mode="all" aria-pressed="true">ทุกกระแส</button>
+      <button type="button" data-sk-mode="chg" aria-pressed="false">เฉพาะที่เปลี่ยนชนิด</button>
+    </div>
+    <div class="ctl" id="ctl-sk-focus">
+      <span class="ctl-lab">โฟกัส</span>
+    </div>
+    <div class="chart-host scroll-x" id="host-sk">
+      <svg id="svg-sk" viewBox="0 0 1200 548" role="img" aria-label="แผนภาพซังกีย์แสดงการไหลของพื้นที่เพาะปลูกระหว่างชนิดพืช ปี 2015 ถึง 2024"></svg>
+      <div class="tip" id="tip-sk"></div>
+    </div>
+    <div class="sk-note">
+      <span><span class="sk-key flow"></span>เปลี่ยนชนิดพืช</span>
+      <span><span class="sk-key stay"></span>คงชนิดเดิม</span>
+      <span><span class="sk-key seam"></span>รอยต่อขอบเขตระหว่างคู่ปี</span>
+    </div>
+    <figcaption><b>เรื่องรอยต่อ:</b> ทุกปีกลางทางมีแท่งสองแท่งชิดกัน แท่งซ้ายคือปลายทางของคู่ปีก่อนหน้า แท่งขวาคือต้นทางของคู่ปีถัดไป ทั้งสองค่านี้ควรเท่ากันแต่ไม่เท่า เพราะแต่ละคู่ปีผลิตแยกกันคนละขอบเขต แถบสั้น ๆ ที่เชื่อมสองแท่งจึงคือ<b>การปรับขอบเขต ไม่ใช่การเปลี่ยนชนิดพืช</b> รอยต่อที่ใหญ่ที่สุดอยู่ที่ปี 2018 ซึ่งสัดส่วนข้าวกระโดดขึ้น 6.8 จุด และอ้อยหายไป 4.5 จุด โดยไม่มีสายไหลรองรับ จุดที่มีวงกลมกำกับใต้ปีคือปีที่รอยต่อเกิน 2 จุด</figcaption>
+  </figure>
+</section>
+
+<section id="matrix">
+  <div class="sec-head">
+    <h2>เมทริกซ์การเปลี่ยนชนิดพืช</h2>
+    <p class="lede">แถวคือชนิดพืชต้นทาง คอลัมน์คือชนิดพืชปลายทาง ช่องแนวทแยงคือพื้นที่ที่คงชนิดพืชเดิม แสดงเป็นอัตราคงสภาพ ส่วนช่องนอกแนวทแยงคือพื้นที่ที่เปลี่ยนชนิดพืช ไล่เฉดตามขนาดพื้นที่</p>
+  </div>
+  <figure>
+    <p class="fig-title">พื้นที่เปลี่ยนชนิดพืช จากต้นทาง → ปลายทาง</p>
+    <p class="fig-sub" id="matrix-sub"></p>
+    <div class="ctl" id="ctl-pair">
+      <span class="ctl-lab">ช่วงเวลา</span>
+    </div>
+    <div class="chart-host scroll-x" id="host-mat">
+      <svg id="svg-mat" viewBox="0 0 1000 470" role="img" aria-label="ตารางความร้อนแสดงเมทริกซ์การเปลี่ยนชนิดพืช"></svg>
+      <div class="tip" id="tip-mat"></div>
+    </div>
+    <figcaption><b>วิธีอ่าน:</b> ยิ่งเฉดเข้ม พื้นที่เปลี่ยนชนิดพืชยิ่งมาก มาตราสีเป็นแบบล็อกเพื่อให้เห็นค่าน้อยได้ ช่องแนวทแยงใช้สีกลางเพราะเป็นคนละปริมาณกับช่องอื่น ตัวเลขทั้งหมดมีอยู่ในตารางท้ายหน้าเช่นกัน</figcaption>
+  </figure>
+
+  <figure>
+    <p class="fig-title">เส้นทางการเปลี่ยนชนิดพืชที่มีพื้นที่มากที่สุด สะสม 2015–2024</p>
+    <p class="fig-sub">รวมพื้นที่จากทั้ง 9 คู่ปี สีของแท่งคือชนิดพืชต้นทาง</p>
+    <div class="chart-host" id="host-flow">
+      <svg id="svg-flow" viewBox="0 0 1000 430" role="img" aria-label="แผนภูมิแท่งแนวนอนแสดงเส้นทางการเปลี่ยนชนิดพืชที่มีพื้นที่มากที่สุด"></svg>
+      <div class="tip" id="tip-flow"></div>
+    </div>
+    <figcaption><b>ข้อสังเกต:</b> คู่แลกเปลี่ยนที่ไม่สมดุลชัดที่สุดคือ <b>อ้อย → มันสำปะหลัง</b> ซึ่งมากกว่าทิศทางกลับสุทธิ 1.15 ล้านไร่ รองลงมาคือพืชอื่น ๆ → มันสำปะหลัง สุทธิ 0.53 ล้านไร่ และข้าว → อ้อย สุทธิ 0.52 ล้านไร่</figcaption>
+  </figure>
+</section>
+
+<section id="caveats">
+  <div class="sec-head">
+    <h2>ข้อจำกัดที่ต้องระบุคู่กับตัวเลขทุกครั้ง</h2>
+    <p class="lede">ข้อมูลชุดนี้เป็นผลผลิตรายคู่ปีที่ผลิตแยกกัน ไม่ใช่อนุกรมเวลาที่ต่อเนื่องกันบนกริดเดียว จึงมีสามข้อที่เปลี่ยนวิธีตีความผลลัพธ์</p>
+  </div>
+  <div class="notes">
+    <div class="note">
+      <h3><span class="tagn">L1</span> ขอบเขตต่างกันทุกคู่ปี</h3>
+      <p>ขนาดกริดของแต่ละไฟล์ไม่เท่ากัน (17,822–18,234 × 31,946–32,146 จุดภาพ) และพื้นที่รวมที่จำแนกได้แกว่งระหว่าง 69.4–80.1 ล้านไร่ ส่วนต่างนี้คือความต่างของหน้ากากพื้นที่เกษตร ไม่ใช่การขยายหรือหดของพื้นที่เพาะปลูกจริง</p>
+    </div>
+    <div class="note">
+      <h3><span class="tagn">L2</span> ปลายทางไม่ต่อกับต้นทางของคู่ถัดไป</h3>
+      <p>ตัวอย่างเช่น พื้นที่ข้าวปลายทางปี 2016 อยู่ที่ 51.26 ล้านไร่ แต่พื้นที่ข้าวต้นทางปี 2016 ของคู่ปีถัดไปอยู่ที่ 48.91 ล้านไร่ ต่างกัน 2.35 ล้านไร่ การนำผลต่างหัวท้าย 2015 กับ 2024 มาสรุปตรง ๆ จึงปนความต่างของขอบเขตเข้าไปด้วย ค่าที่เชื่อถือได้มากกว่าคือกระแสการเปลี่ยนภายในคู่ปีเดียวกัน</p>
+    </div>
+    <div class="note">
+      <h3><span class="tagn">L3</span> เมทริกซ์บางปีถูกจำกัดรูปแบบการเปลี่ยน</h3>
+      <p>คู่ปี 2015→2016 และ 2017→2018 มีช่องว่างเป็นศูนย์เชิงโครงสร้าง เช่น อ้อยเปลี่ยนไปเป็นพืชอื่น ๆ ได้อย่างเดียว และมีเพียง 22 กับ 19 แถวใน RAT แทนที่จะครบ 25 แถว สองคู่ปีนี้จึงให้อัตราการเปลี่ยนต่ำผิดปกติที่ 1.66% และ 1.12% และไม่ควรนำไปเทียบตรง ๆ กับคู่ปีหลัง</p>
+    </div>
+    <div class="note">
+      <h3><span class="tagn">L4</span> ชั้น “พืชอื่น ๆ” ทำหน้าที่เป็นถังพัก</h3>
+      <p>อัตราคงสภาพของพืชอื่น ๆ อยู่ที่ 35.4% เทียบกับข้าว 98.9% แปลว่าพื้นที่ในชั้นนี้สองในสามเปลี่ยนป้ายทุกปี กระแสที่ผ่านชั้นนี้ทั้งเข้าและออกรวม 15.5 ล้านไร่ คิดเป็น 63% ของพื้นที่เปลี่ยนชนิดพืชทั้งหมด ควรตรวจสอบก่อนว่าส่วนใดคือการเปลี่ยนจริง และส่วนใดคือความสับสนของการจำแนก</p>
+    </div>
+  </div>
+</section>
+
+<section id="tables">
+  <div class="sec-head">
+    <h2>ตารางข้อมูล</h2>
+    <p class="lede">ค่าทั้งหมดในหน่วยไร่ คำนวณจากฟิลด์ AREA ในตารางคุณลักษณะ หารด้วย 1,600 ตารางเมตรต่อไร่</p>
+  </div>
+
+  <div class="tbl-scroll">
+    <table id="tbl-year">
+      <caption>ตาราง 1 · พื้นที่เพาะปลูกรายปีจำแนกตามชนิดพืช (ไร่)<span class="cap-sub">ปี 2015–2023 ใช้พื้นที่ต้นทางของคู่ปีนั้น ปี 2024 ใช้พื้นที่ปลายทางของคู่ปี 2023→2024</span></caption>
+    </table>
+  </div>
+
+  <div class="tbl-scroll">
+    <table id="tbl-mat">
+      <caption>ตาราง 2 · เมทริกซ์การเปลี่ยนชนิดพืชสะสม 9 คู่ปี (ไร่)<span class="cap-sub">แถวคือต้นทาง คอลัมน์คือปลายทาง ค่าแนวทแยงคือพื้นที่ที่คงชนิดพืชเดิม รวมทุกคู่ปี</span></caption>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>คำนวณจากไฟล์ <span class="mono">agri_cd_001_p_*.tif.aux.xml</span> ใน <span class="mono">D:\indicator\ChangeDetection</span> โดยอ่านตารางคุณลักษณะ (GDALRasterAttributeTable) ทั้ง 9 ชุด ไม่ได้อ่านค่าจุดภาพจากไฟล์ราสเตอร์โดยตรง ผลรวมจึงตรงกับสถิติที่ฝังมากับชั้นข้อมูล</p>
+  <p>การแปลงหน่วย 1 จุดภาพ = 2,500 ตารางเมตร = 1.5625 ไร่ · 1 ไร่ = 1,600 ตารางเมตร · 1 ล้านไร่ = 1,600 ตารางกิโลเมตร</p>
+</footer>
+
+</div>
+
+<script>
+const DATA={"crops":["Rice","Sugarcane","Maize","Cassava","Others"],"agg":[[473584302,1485016,284611,712831,2648547],[960800,67056741,239102,2346884,2484045],[337278,243892,35845523,360356,626819],[473459,1195300,336462,52748433,1853341],[2159270,2775203,550655,2386091,4318520]],"pairs":[{"id":"2015to2016","y0":2015,"y1":2016,"m":[[51195412,7417,30142,4694,24403],[0,10452930,0,0,210398],[16202,9664,4994716,2788,7038],[491,348,878,7289820,193291],[46652,433634,15569,263889,1372961]]},{"id":"2016to2017","y0":2016,"y1":2017,"m":[[48803234,50227,35756,3892,12581],[26650,10486753,6216,95,407266],[86631,19698,3454870,5406,169],[7197,653,3375,7464711,86789],[23303,523103,5091,587450,659178]]},{"id":"2017to2018","y0":2017,"y1":2018,"m":[[53991512,0,5538,0,4811],[4020,10923028,280,0,81109],[1781,0,5858605,0,2505],[1050,0,100,7960620,89052],[15914,590711,488,100903,461105]]},{"id":"2018to2019","y0":2018,"y1":2019,"m":[[54770936,126827,6867,51416,258209],[42188,6996472,38177,251212,56019],[1980,8075,5163175,13344,46981],[25964,85323,18898,5868038,71203],[70370,90033,92625,144709,86836]]},{"id":"2019to2020","y0":2019,"y1":2020,"m":[[54338466,46870,17636,49991,301889],[126067,5854630,10559,225552,104431],[11350,58361,3678792,58406,54934],[79439,349309,38716,4763133,61488],[168573,103803,64052,13334,109298]]},{"id":"2020to2021","y0":2020,"y1":2021,"m":[[53776125,102339,15775,55344,241825],[88734,5466702,8361,338092,396289],[24534,15002,3651877,41084,88467],[66598,155395,36736,4032781,140745],[267209,102305,42791,60730,173325]]},{"id":"2021to2022","y0":2021,"y1":2022,"m":[[53754136,112845,60136,38767,760244],[144448,6268266,7536,126078,462966],[45262,17934,2872756,28022,93641],[14891,47500,7283,5857612,685081],[211134,129936,29694,245352,701580]]},{"id":"2022to2023","y0":2022,"y1":2023,"m":[[51276275,971953,99073,352267,451070],[410205,4647486,164214,1012286,340920],[122295,81864,2700825,73877,151759],[161220,422972,217609,4453831,339480],[938938,498127,166541,647736,318655]]},{"id":"2023to2024","y0":2023,"y1":2024,"m":[[51678205,66538,13688,156461,593514],[118488,5960475,3759,393569,424647],[27242,33294,3469908,137430,181325],[116609,133798,12867,5057886,186212],[417177,303552,133806,321988,435583]]}]};
+
+const TH   = ["ข้าว","อ้อย","ข้าวโพด","มันสำปะหลัง","พืชอื่น ๆ"];
+const COL  = ["var(--s1)","var(--s2)","var(--s3)","var(--s4)","var(--s5)"];
+const N    = 5;
+const SVGNS= "http://www.w3.org/2000/svg";
+
+const fmt  = n => Math.round(n).toLocaleString("en-US");
+const fmtM = n => (n/1e6).toFixed(2);
+const el   = (t,a={},kids=[]) => { const e=document.createElementNS(SVGNS,t);
+  for(const k in a) e.setAttribute(k,a[k]); kids.forEach(c=>e.appendChild(c)); return e; };
+const txt  = (s,a={}) => { const e=el("text",a); e.textContent=s; return e; };
+
+/* ---- derive the annual series ---- */
+const YEARS=[], SERIES=[];
+DATA.pairs.forEach(p=>{ YEARS.push(p.y0); SERIES.push(DATA.crops.map((_,i)=>p.m[i].reduce((a,b)=>a+b,0))); });
+YEARS.push(2024);
+SERIES.push(DATA.crops.map((_,j)=>DATA.pairs[8].m.reduce((a,r)=>a+r[j],0)));
+const TOTALS = SERIES.map(r=>r.reduce((a,b)=>a+b,0));
+
+/* ---- tooltip helper ---- */
+function mkTip(hostId,tipId){
+  const host=document.getElementById(hostId), tip=document.getElementById(tipId);
+  return {
+    show(html,evt){ tip.innerHTML=html; tip.classList.add("on");
+      const r=host.getBoundingClientRect();
+      let x=evt.clientX-r.left, y=evt.clientY-r.top-12;
+      x=Math.max(84,Math.min(r.width-84,x));
+      tip.style.left=x+"px"; tip.style.top=Math.max(58,y)+"px"; },
+    hide(){ tip.classList.remove("on"); }
+  };
+}
+const row=(i,label,val)=>`<div class="t-r"><span class="l"><span class="dot" style="--c:${COL[i]}"></span>${label}</span><span class="v">${val}</span></div>`;
+
+/* ================= KPI tiles ================= */
+(function(){
+  const box=document.getElementById("kpis");
+  DATA.crops.forEach((_,i)=>{
+    const a=SERIES[0][i], b=SERIES[9][i], d=b-a, pct=d/a*100;
+    const stayNum=DATA.agg[i][i], fromTot=DATA.agg[i].reduce((x,y)=>x+y,0);
+    const persist=stayNum/fromTot*100;
+    const div=document.createElement("div");
+    div.className="kpi"; div.style.setProperty("--c",COL[i]);
+    div.innerHTML=
+      `<p class="k-name">${TH[i]}</p>`+
+      `<p class="k-sub">2024</p>`+
+      `<div class="k-val">${fmtM(b)}<span class="k-unit">ล้านไร่</span></div>`+
+      `<div class="k-delta">`+
+        `<span class="d ${d>=0?"up":"down"}">${d>=0?"▲":"▼"} ${fmtM(Math.abs(d))} ล้านไร่ (${pct>=0?"+":"−"}${Math.abs(pct).toFixed(1)}%)</span>`+
+        `<span>เทียบปี 2015</span>`+
+        `<span>คงสภาพ ${persist.toFixed(1)}%</span>`+
+      `</div>`;
+    box.appendChild(div);
+  });
+})();
+
+/* ================= takeaways ================= */
+(function(){
+  const items=[
+    ["ข้าว · +2.1%",
+     "พื้นที่ข้าวแทบไม่ขยับ จาก <b>51.26</b> เป็น <b>52.36 ล้านไร่</b> และมีอัตราคงสภาพสูงที่สุดที่ <b>98.9%</b> เป็นฐานที่นิ่งที่สุดของภาคเกษตรไทยตลอดสิบปี"],
+    ["อ้อย · −39.1%",
+     "หดตัวมากที่สุดทั้งเชิงสัมบูรณ์และเชิงสัดส่วน จาก <b>10.66</b> เหลือ <b>6.50 ล้านไร่</b> โดยกว่า 3.6 ล้านไร่หายไปในช่วงเดียวคือ 2017→2018 หลังจากนั้นทรงตัวในกรอบ 5.8–7.0 ล้านไร่"],
+    ["มันสำปะหลัง · รับพื้นที่สุทธิ",
+     "แม้ตัวเลขหัวท้ายจะติดลบ <b>18.9%</b> แต่เมื่อดูเฉพาะกระแสภายในคู่ปี มันสำปะหลังเป็นพืชชนิดเดียวที่ <b>ได้พื้นที่สุทธิ +1.95 ล้านไร่</b> โดยรับมาจากอ้อยมากที่สุด และฟื้นจากจุดต่ำสุด 4.43 ล้านไร่ ในปี 2020 กลับมาที่ 6.07 ล้านไร่"],
+    ["ข้าวโพด · −27.8%",
+     "ลดจาก <b>5.03</b> เหลือ <b>3.63 ล้านไร่</b> แต่ผันผวนสูงมากระหว่างปี (3.06–5.86 ล้านไร่) ทั้งที่อัตราคงสภาพอยู่ที่ 95.8% ความผันผวนจึงมาจากขอบเขตการจำแนกมากกว่าการเปลี่ยนชนิดพืช"],
+    ["แกนหลักของการเปลี่ยน",
+     "คู่ <b>อ้อย ↔ มันสำปะหลัง</b> คือการทดแทนพืชที่ชัดเจนที่สุด อ้อยไปมันสำปะหลัง <b>2.35 ล้านไร่</b> สวนทางกลับเพียง <b>1.20 ล้านไร่</b> สุทธิ 1.15 ล้านไร่ สอดคล้องกับทิศทางราคาสองพืชนี้ในช่วงเวลาดังกล่าว"],
+  ];
+  const ul=document.getElementById("takeaways");
+  items.forEach(([m,b])=>{
+    const li=document.createElement("li");
+    li.innerHTML=`<span class="mark">${m}</span><span class="body">${b}</span>`;
+    ul.appendChild(li);
+  });
+})();
+
+/* ================= legend ================= */
+(function(){
+  const lg=document.getElementById("legend-main");
+  TH.forEach((t,i)=>{
+    const s=document.createElement("span");
+    s.innerHTML=`<span class="swatch" style="--c:${COL[i]}"></span>${t}`;
+    lg.appendChild(s);
+  });
+})();
+
+/* ================= chart 1 · stacked columns ================= */
+const stackTip=mkTip("host-stack","tip-stack");
+let stackMode="abs";
+function drawStack(){
+  const svg=document.getElementById("svg-stack");
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  const W=1000,H=400, L=64,R=14,T=18,B=44;
+  const pw=W-L-R, ph=H-T-B;
+  const pct = stackMode==="pct";
+  const max = pct?100:85e6;
+  const ticks = pct?[0,25,50,75,100]:[0,20e6,40e6,60e6,80e6];
+  const y=v=>T+ph-(v/max)*ph;
+
+  ticks.forEach(t=>{
+    svg.appendChild(el("line",{x1:L,x2:L+pw,y1:y(t),y2:y(t),stroke:"var(--rule)","stroke-width":1}));
+    svg.appendChild(txt(pct?t+"%":(t/1e6),{x:L-11,y:y(t)+4,"text-anchor":"end",fill:"var(--ink-3)","font-size":11,"font-family":"IBM Plex Mono, monospace"}));
+  });
+  svg.appendChild(txt(pct?"สัดส่วน (%)":"ล้านไร่",{x:L-11,y:T-6,"text-anchor":"end",fill:"var(--ink-3)","font-size":10.5}));
+  svg.appendChild(el("line",{x1:L,x2:L+pw,y1:y(0),y2:y(0),stroke:"var(--axis)","stroke-width":1}));
+
+  const step=pw/YEARS.length, bw=Math.min(58,step*0.62);
+  YEARS.forEach((yr,k)=>{
+    const cx=L+step*(k+0.5), x0=cx-bw/2;
+    const vals=SERIES[k], tot=TOTALS[k];
+    let acc=0;
+    for(let i=0;i<N;i++){
+      const v = pct ? vals[i]/tot*100 : vals[i];
+      const yTop=y(acc+v), yBot=y(acc);
+      const h=Math.max(0,yBot-yTop-2);
+      if(h>0.4) svg.appendChild(el("rect",{x:x0,y:yTop,width:bw,height:h,fill:COL[i],rx:2}));
+      acc+=v;
+    }
+    // direct label: rice share/area
+    const riceMid = pct ? (vals[0]/tot*100)/2 : vals[0]/2;
+    svg.appendChild(txt(pct?(vals[0]/tot*100).toFixed(0)+"%":fmtM(vals[0]),
+      {x:cx,y:y(riceMid)+4,"text-anchor":"middle",fill:"#ffffff","font-size":11.5,"font-weight":500,"font-family":"IBM Plex Mono, monospace"}));
+    svg.appendChild(txt(yr,{x:cx,y:H-B+22,"text-anchor":"middle",fill:"var(--ink-2)","font-size":11.5,"font-family":"IBM Plex Mono, monospace"}));
+
+    const hit=el("rect",{x:L+step*k,y:T,width:step,height:ph,fill:"transparent"});
+    hit.style.cursor="crosshair";
+    hit.addEventListener("mousemove",e=>{
+      let h=`<div class="t-h">ปี ${yr}</div>`;
+      for(let i=0;i<N;i++) h+=row(i,TH[i], pct ? (vals[i]/tot*100).toFixed(1)+"%" : fmt(vals[i])+" ไร่");
+      h+=`<div class="t-r" style="margin-top:5px;padding-top:5px;border-top:1px solid var(--rule)"><span class="l">รวม</span><span class="v">${pct?"100.0%":fmt(tot)+" ไร่"}</span></div>`;
+      stackTip.show(h,e);
+    });
+    hit.addEventListener("mouseleave",()=>stackTip.hide());
+    svg.appendChild(hit);
+  });
+}
+drawStack();
+document.querySelectorAll('.ctl button[data-mode]').forEach(b=>{
+  b.addEventListener("click",()=>{
+    stackMode=b.dataset.mode;
+    document.querySelectorAll('.ctl button[data-mode]').forEach(o=>o.setAttribute("aria-pressed",String(o===b)));
+    drawStack();
+  });
+});
+
+/* ================= chart 2 · small multiples ================= */
+(function(){
+  const grid=document.getElementById("sm-grid");
+  DATA.crops.forEach((_,i)=>{
+    const vals=SERIES.map(r=>r[i]);
+    const max=Math.max(...vals)*1.12;
+    const d=vals[9]-vals[0], pct=d/vals[0]*100;
+
+    const cell=document.createElement("div");
+    cell.className="sm";
+    cell.innerHTML=`<h4><span class="swatch" style="--c:${COL[i]}"></span>${TH[i]}</h4>`+
+      `<p class="sm-fig">${fmtM(vals[0])} → ${fmtM(vals[9])} ล้านไร่ <span class="${d>=0?"up":"down"}">(${pct>=0?"+":"−"}${Math.abs(pct).toFixed(1)}%)</span></p>`+
+      `<div class="chart-host"><svg viewBox="0 0 240 150" role="img" aria-label="แนวโน้มพื้นที่${TH[i]}"></svg><div class="tip"></div></div>`;
+    grid.appendChild(cell);
+
+    const svg=cell.querySelector("svg"), host=cell.querySelector(".chart-host"), tipEl=cell.querySelector(".tip");
+    const W=240,H=150,L=6,R=6,T=8,B=22, pw=W-L-R, ph=H-T-B;
+    const X=k=>L+pw*k/9, Y=v=>T+ph-(v/max)*ph;
+
+    svg.appendChild(el("line",{x1:L,x2:L+pw,y1:Y(0),y2:Y(0),stroke:"var(--axis)","stroke-width":1}));
+    let dPath="M"+X(0)+","+Y(vals[0]);
+    vals.forEach((v,k)=>{ if(k) dPath+="L"+X(k)+","+Y(v); });
+    svg.appendChild(el("path",{d:dPath+"L"+X(9)+","+Y(0)+"L"+X(0)+","+Y(0)+"Z",fill:COL[i],opacity:.13}));
+    svg.appendChild(el("path",{d:dPath,fill:"none",stroke:COL[i],"stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"}));
+    [0,9].forEach(k=>{
+      svg.appendChild(el("circle",{cx:X(k),cy:Y(vals[k]),r:4.2,fill:COL[i],stroke:"var(--panel)","stroke-width":2}));
+    });
+    svg.appendChild(txt("2015",{x:L,y:H-6,fill:"var(--ink-3)","font-size":10,"font-family":"IBM Plex Mono, monospace"}));
+    svg.appendChild(txt("2024",{x:L+pw,y:H-6,"text-anchor":"end",fill:"var(--ink-3)","font-size":10,"font-family":"IBM Plex Mono, monospace"}));
+
+    const tip={show(h,e){tipEl.innerHTML=h;tipEl.classList.add("on");
+        const r=host.getBoundingClientRect(); let x=e.clientX-r.left;
+        x=Math.max(80,Math.min(r.width-80,x));
+        tipEl.style.left=x+"px"; tipEl.style.top=Math.max(52,e.clientY-r.top-12)+"px";},
+      hide(){tipEl.classList.remove("on");}};
+
+    vals.forEach((v,k)=>{
+      const hit=el("rect",{x:L+pw*(k-0.5)/9,y:T,width:pw/9,height:ph,fill:"transparent"});
+      hit.style.cursor="crosshair";
+      hit.addEventListener("mousemove",e=>{
+        tip.show(`<div class="t-h">${TH[i]} · ${YEARS[k]}</div>`+
+          `<div class="t-r"><span class="l">พื้นที่</span><span class="v">${fmt(v)} ไร่</span></div>`+
+          `<div class="t-r"><span class="l">สัดส่วน</span><span class="v">${(v/TOTALS[k]*100).toFixed(1)}%</span></div>`,e);
+      });
+      hit.addEventListener("mouseleave",()=>tip.hide());
+      svg.appendChild(hit);
+    });
+  });
+})();
+
+/* ================= chart 3 · change rate ================= */
+(function(){
+  const svg=document.getElementById("svg-rate"), tip=mkTip("host-rate","tip-rate");
+  const W=1000,H=300,L=54,R=14,T=20,B=52, pw=W-L-R, ph=H-T-B;
+  const rows=DATA.pairs.map(p=>{
+    const tot=p.m.flat().reduce((a,b)=>a+b,0);
+    const stay=p.m.reduce((a,r,i)=>a+r[i],0);
+    return {id:p.id,y0:p.y0,y1:p.y1,tot,chg:tot-stay,rate:(tot-stay)/tot*100,m:p.m};
+  });
+  const max=12, y=v=>T+ph-(v/max)*ph;
+  [0,3,6,9,12].forEach(t=>{
+    svg.appendChild(el("line",{x1:L,x2:L+pw,y1:y(t),y2:y(t),stroke:"var(--rule)","stroke-width":1}));
+    svg.appendChild(txt(t+"%",{x:L-10,y:y(t)+4,"text-anchor":"end",fill:"var(--ink-3)","font-size":11,"font-family":"IBM Plex Mono, monospace"}));
+  });
+  svg.appendChild(el("line",{x1:L,x2:L+pw,y1:y(0),y2:y(0),stroke:"var(--axis)","stroke-width":1}));
+  const avg=rows.reduce((a,r)=>a+r.rate,0)/rows.length;
+  svg.appendChild(el("line",{x1:L,x2:L+pw,y1:y(avg),y2:y(avg),stroke:"var(--ink-3)","stroke-width":1,"stroke-dasharray":"4 4"}));
+  svg.appendChild(txt("เฉลี่ย "+avg.toFixed(1)+"%",{x:L+pw,y:y(avg)-7,"text-anchor":"end",fill:"var(--ink-3)","font-size":11}));
+
+  const step=pw/rows.length, bw=Math.min(56,step*0.56);
+  rows.forEach((r,k)=>{
+    const cx=L+step*(k+0.5), h=Math.max(2,y(0)-y(r.rate));
+    svg.appendChild(el("rect",{x:cx-bw/2,y:y(r.rate),width:bw,height:h,fill:"var(--s1)",rx:3}));
+    svg.appendChild(txt(r.rate.toFixed(2)+"%",{x:cx,y:y(r.rate)-9,"text-anchor":"middle",fill:"var(--ink-2)","font-size":11,"font-weight":500,"font-family":"IBM Plex Mono, monospace"}));
+    svg.appendChild(txt(r.y0,{x:cx,y:H-B+20,"text-anchor":"middle",fill:"var(--ink-2)","font-size":11,"font-family":"IBM Plex Mono, monospace"}));
+    svg.appendChild(txt("→"+String(r.y1).slice(2),{x:cx,y:H-B+35,"text-anchor":"middle",fill:"var(--ink-3)","font-size":10,"font-family":"IBM Plex Mono, monospace"}));
+    const hit=el("rect",{x:L+step*k,y:T,width:step,height:ph,fill:"transparent"});
+    hit.style.cursor="crosshair";
+    hit.addEventListener("mousemove",e=>{
+      tip.show(`<div class="t-h">${r.y0} → ${r.y1}</div>`+
+        `<div class="t-r"><span class="l">พื้นที่ที่เปลี่ยน</span><span class="v">${fmt(r.chg)} ไร่</span></div>`+
+        `<div class="t-r"><span class="l">พื้นที่จำแนกรวม</span><span class="v">${fmt(r.tot)} ไร่</span></div>`+
+        `<div class="t-r"><span class="l">อัตราการเปลี่ยน</span><span class="v">${r.rate.toFixed(2)}%</span></div>`,e);
+    });
+    hit.addEventListener("mouseleave",()=>tip.hide());
+    svg.appendChild(hit);
+  });
+})();
+
+/* ================= chart 4 · transition matrix ================= */
+const matTip=mkTip("host-mat","tip-mat");
+let matSel="agg";
+function matrixOf(sel){
+  if(sel==="agg") return DATA.agg;
+  return DATA.pairs.find(p=>p.id===sel).m;
+}
+function drawMatrix(){
+  const svg=document.getElementById("svg-mat");
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  const M=matrixOf(matSel);
+  const label = matSel==="agg" ? "รวมทุกคู่ปี 2015–2024" : matSel.replace("to"," → ");
+  const totAll=M.flat().reduce((a,b)=>a+b,0);
+  const stay=M.reduce((a,r,i)=>a+r[i],0);
+  const baseLab = matSel==="agg" ? "พื้นที่จำแนกสะสมทั้ง 9 คู่ปี" : "พื้นที่จำแนกในคู่ปีนี้";
+  document.getElementById("matrix-sub").textContent =
+    `${label} · เปลี่ยนชนิดพืช ${fmt(totAll-stay)} ไร่ จาก${baseLab} ${fmt(totAll)} ไร่ (${((totAll-stay)/totAll*100).toFixed(2)}%)`;
+
+  const off=[]; for(let i=0;i<N;i++) for(let j=0;j<N;j++) if(i!==j&&M[i][j]>0) off.push(M[i][j]);
+  const hi=off.length?Math.max(...off):1, lo=off.length?Math.min(...off):1;
+  const lgHi=Math.log10(hi+1), lgLo=Math.log10(lo+1);
+  const bucket=v=>{
+    if(v<=0) return 0;
+    const t=lgHi>lgLo ? (Math.log10(v+1)-lgLo)/(lgHi-lgLo) : 1;
+    return Math.max(1,Math.min(7,1+Math.round(t*6)));
+  };
+
+  const W=1000,H=470, L=150,T=64, cw=(W-L-16)/N, ch=(H-T-52)/N;
+  svg.appendChild(txt("ปลายทาง (ปีหลัง)",{x:L,y:20,fill:"var(--ink-3)","font-size":11,"letter-spacing":".06em"}));
+  for(let j=0;j<N;j++){
+    svg.appendChild(txt(TH[j],{x:L+cw*(j+0.5),y:T-24,"text-anchor":"middle",fill:"var(--ink)","font-size":12.5,"font-weight":600}));
+    svg.appendChild(el("rect",{x:L+cw*(j+0.5)-16,y:T-16,width:32,height:3,fill:COL[j],rx:1.5}));
+  }
+  svg.appendChild(txt("ต้นทาง (ปีแรก)",{x:8,y:T-24,fill:"var(--ink-3)","font-size":11,"letter-spacing":".06em"}));
+
+  for(let i=0;i<N;i++){
+    const cyRow=T+ch*i+ch/2;
+    svg.appendChild(el("rect",{x:8,y:cyRow-15,width:3,height:13,fill:COL[i],rx:1.5}));
+    svg.appendChild(txt(TH[i],{x:20,y:cyRow-4,fill:"var(--ink)","font-size":12.5,"font-weight":600}));
+    const fromTot=M[i].reduce((a,b)=>a+b,0);
+    svg.appendChild(txt("เปลี่ยนออก "+fmt(fromTot-M[i][i])+" ไร่",{x:20,y:cyRow+14,fill:"var(--ink-3)","font-size":10.5,"font-family":"IBM Plex Mono, monospace"}));
+
+    for(let j=0;j<N;j++){
+      const v=M[i][j], x=L+cw*j+1, yy=T+ch*i+1, w=cw-2, h=ch-2;
+      const diag=i===j, b=diag?0:bucket(v);
+      const fill = diag ? "var(--seq-0)" : (v>0? `var(--seq-${b})` : "var(--seq-0)");
+      const g=el("g");
+      g.appendChild(el("rect",{x,y:yy,width:w,height:h,fill,rx:2,stroke:diag?"var(--rule-strong)":"none","stroke-width":diag?1:0,"stroke-dasharray":diag?"3 3":"none"}));
+      const ink = (!diag && b>=5) ? "var(--on-seq-hi)" : "var(--ink)";
+      if(diag){
+        svg.appendChild(g);
+        g.appendChild(txt((v/fromTot*100).toFixed(1)+"%",{x:x+w/2,y:yy+h/2-1,"text-anchor":"middle",fill:"var(--ink-2)","font-size":13,"font-weight":600,"font-family":"IBM Plex Mono, monospace"}));
+        g.appendChild(txt("คงเดิม",{x:x+w/2,y:yy+h/2+15,"text-anchor":"middle",fill:"var(--ink-3)","font-size":10.5}));
+      }else{
+        svg.appendChild(g);
+        g.appendChild(txt(v>0?fmt(v):"—",{x:x+w/2,y:yy+h/2+5,"text-anchor":"middle",fill:v>0?ink:"var(--ink-3)","font-size":12,"font-weight":500,"font-family":"IBM Plex Mono, monospace"}));
+      }
+      g.style.cursor="default";
+      g.addEventListener("mousemove",e=>{
+        const head = diag ? `${TH[i]} · คงชนิดเดิม` : `${TH[i]} → ${TH[j]}`;
+        let html=`<div class="t-h">${head}</div>`+
+          `<div class="t-r"><span class="l">พื้นที่</span><span class="v">${fmt(v)} ไร่</span></div>`+
+          `<div class="t-r"><span class="l">สัดส่วนของต้นทาง</span><span class="v">${(v/fromTot*100).toFixed(2)}%</span></div>`;
+        if(!diag){
+          const back=M[j][i];
+          html+=`<div class="t-r"><span class="l">ทิศทางกลับ</span><span class="v">${fmt(back)} ไร่</span></div>`+
+                `<div class="t-r"><span class="l">สุทธิ</span><span class="v">${v-back>=0?"+":"−"}${fmt(Math.abs(v-back))} ไร่</span></div>`;
+        }
+        matTip.show(html,e);
+      });
+      g.addEventListener("mouseleave",()=>matTip.hide());
+    }
+  }
+  // sequential scale key
+  const kx=L, ky=H-30;
+  svg.appendChild(txt("น้อย",{x:kx-10,y:ky+11,"text-anchor":"end",fill:"var(--ink-3)","font-size":10.5}));
+  for(let b=1;b<=7;b++) svg.appendChild(el("rect",{x:kx+(b-1)*26,y:ky,width:24,height:11,fill:`var(--seq-${b})`,rx:1.5}));
+  svg.appendChild(txt("มาก",{x:kx+7*26+2,y:ky+11,fill:"var(--ink-3)","font-size":10.5}));
+  svg.appendChild(txt("มาตราสีแบบล็อก · "+fmt(lo)+" – "+fmt(hi)+" ไร่",{x:kx+7*26+42,y:ky+11,fill:"var(--ink-3)","font-size":10.5,"font-family":"IBM Plex Mono, monospace"}));
+}
+(function(){
+  const ctl=document.getElementById("ctl-pair");
+  const mk=(id,lab)=>{
+    const b=document.createElement("button");
+    b.type="button"; b.textContent=lab; b.setAttribute("aria-pressed",String(id===matSel));
+    b.addEventListener("click",()=>{ matSel=id;
+      ctl.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",String(o===b)));
+      drawMatrix(); });
+    ctl.appendChild(b);
+  };
+  mk("agg","รวม 9 คู่ปี");
+  DATA.pairs.forEach(p=>mk(p.id, p.y0+"→"+String(p.y1).slice(2)));
+  drawMatrix();
+})();
+
+/* ================= chart 5 · top flows ================= */
+(function(){
+  const svg=document.getElementById("svg-flow"), tip=mkTip("host-flow","tip-flow");
+  const flows=[];
+  for(let i=0;i<N;i++) for(let j=0;j<N;j++) if(i!==j) flows.push({i,j,v:DATA.agg[i][j],back:DATA.agg[j][i]});
+  flows.sort((a,b)=>b.v-a.v);
+  const top=flows.slice(0,12);
+  const W=1000,H=430, L=210,R=110,T=10,B=34, pw=W-L-R;
+  const bh=(H-T-B)/top.length, bar=Math.min(20,bh*0.62);
+  const max=top[0].v*1.02, x=v=>L+pw*v/max;
+
+  [0,0.5e6,1e6,1.5e6,2e6,2.5e6].forEach(t=>{
+    if(t>max) return;
+    svg.appendChild(el("line",{x1:x(t),x2:x(t),y1:T,y2:T+bh*top.length,stroke:"var(--rule)","stroke-width":1}));
+    svg.appendChild(txt(fmtM(t),{x:x(t),y:H-14,"text-anchor":"middle",fill:"var(--ink-3)","font-size":10.5,"font-family":"IBM Plex Mono, monospace"}));
+  });
+  svg.appendChild(txt("ล้านไร่ (สะสม 9 คู่ปี)",{x:L,y:H-1,fill:"var(--ink-3)","font-size":10.5}));
+  svg.appendChild(el("line",{x1:L,x2:L,y1:T,y2:T+bh*top.length,stroke:"var(--axis)","stroke-width":1}));
+
+  top.forEach((f,k)=>{
+    const cy=T+bh*k+bh/2;
+    svg.appendChild(el("rect",{x:L,y:cy-bar/2,width:Math.max(3,x(f.v)-L),height:bar,fill:COL[f.i],rx:3}));
+    const lab=el("text",{x:L-12,y:cy+4.5,"text-anchor":"end","font-size":12.5,fill:"var(--ink)"});
+    lab.textContent=`${TH[f.i]} → ${TH[f.j]}`;
+    svg.appendChild(lab);
+    svg.appendChild(txt(fmt(f.v),{x:x(f.v)+9,y:cy+4.5,fill:"var(--ink-2)","font-size":11.5,"font-family":"IBM Plex Mono, monospace"}));
+    const hit=el("rect",{x:L,y:T+bh*k,width:pw+R-10,height:bh,fill:"transparent"});
+    hit.style.cursor="crosshair";
+    hit.addEventListener("mousemove",e=>{
+      tip.show(`<div class="t-h">${TH[f.i]} → ${TH[f.j]}</div>`+
+        row(f.i,"ไปข้างหน้า",fmt(f.v)+" ไร่")+
+        row(f.j,"ทิศทางกลับ",fmt(f.back)+" ไร่")+
+        `<div class="t-r" style="margin-top:5px;padding-top:5px;border-top:1px solid var(--rule)"><span class="l">สุทธิ</span><span class="v">${f.v-f.back>=0?"+":"−"}${fmt(Math.abs(f.v-f.back))} ไร่</span></div>`,e);
+    });
+    hit.addEventListener("mouseleave",()=>tip.hide());
+    svg.appendChild(hit);
+  });
+})();
+
+/* ================= chart 6 - Sankey of yearly crop flows ================= */
+const skTip = mkTip("host-sk","tip-sk");
+let skMode = "all", skFocus = -1;
+
+const SK = (function(){
+  const totals = DATA.pairs.map(p => p.m.reduce((a,r)=>a+r.reduce((x,y)=>x+y,0),0));
+  const outV = DATA.pairs.map(p => p.m.map(r => r.reduce((a,b)=>a+b,0)));
+  const inV  = DATA.pairs.map(p => DATA.crops.map((_,j) => p.m.reduce((a,r)=>a+r[j],0)));
+  return {totals, outV, inV};
+})();
+
+function drawSankey(){
+  const svg=document.getElementById("svg-sk");
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+
+  const W=1200, ML=104, MR=104, PT=64, PH=452;
+  const gapN=7, nw=7, seam=12, block=nw+seam+nw;
+  const usable=PH-gapN*(N-1);
+  const nCol=YEARS.length;
+  const pitch=(W-ML-MR-block)/(nCol-1);
+  const X=k=>ML+k*pitch;
+
+  /* node stacks: out[k] exists for k<=8, in[k] exists for k>=1 */
+  const stack=(vals,tot)=>{ let y=PT,o=[]; for(let i=0;i<N;i++){ const h=vals[i]/tot*usable; o.push({y,h}); y+=h+gapN; } return o; };
+  const outS=[], inS=[];
+  for(let k=0;k<nCol;k++){
+    outS[k] = k<=8 ? stack(SK.outV[k], SK.totals[k]) : null;
+    inS[k]  = k>=1 ? stack(SK.inV[k-1], SK.totals[k-1]) : null;
+  }
+  const outX=k=>X(k)+nw+seam, inX=k=>X(k);
+  const ribbons=[], nodes=[];
+
+  /* ---- transition ribbons ---- */
+  for(let k=0;k<nCol-1;k++){
+    const m=DATA.pairs[k].m, tot=SK.totals[k];
+    const x1=outX(k)+nw, x2=inX(k+1), xm=(x1+x2)/2;
+    const lo=outS[k].map(n=>n.y), ri=inS[k+1].map(n=>n.y);
+    for(let i=0;i<N;i++){
+      for(let j=0;j<N;j++){
+        const v=m[i][j];
+        if(v<=0) continue;
+        const t=v/tot*usable;
+        const y1=lo[i], y2=ri[j];
+        lo[i]+=t; ri[j]+=t;
+        if(t<0.05) continue;
+        const d="M"+x1+","+y1+"C"+xm+","+y1+" "+xm+","+y2+" "+x2+","+y2+
+                "L"+x2+","+(y2+t)+"C"+xm+","+(y2+t)+" "+xm+","+(y1+t)+" "+x1+","+(y1+t)+"Z";
+        const path=el("path",{d,fill:COL[i],stroke:"none"});
+        path.style.cursor="crosshair";
+        const same=i===j;
+        path.addEventListener("mousemove",e=>{
+          skTip.show(`<div class="t-h">${YEARS[k]} → ${YEARS[k+1]}</div>`+
+            row(i, same?TH[i]+" (คงเดิม)":TH[i]+" → "+TH[j], fmt(v)+" ไร่")+
+            `<div class="t-r"><span class="l">สัดส่วนของ${TH[i]}ปี ${YEARS[k]}</span><span class="v">${(v/SK.outV[k][i]*100).toFixed(2)}%</span></div>`+
+            `<div class="t-r"><span class="l">สัดส่วนของพื้นที่จำแนก</span><span class="v">${(v/tot*100).toFixed(2)}%</span></div>`,e);
+        });
+        path.addEventListener("mouseleave",()=>skTip.hide());
+        ribbons.push({el:path,i,j,same});
+        svg.appendChild(path);
+      }
+    }
+  }
+
+  /* ---- seam bands: previous pair's destination vs next pair's origin ---- */
+  const seams=[];
+  for(let k=1;k<=8;k++){
+    for(let i=0;i<N;i++){
+      const a=inS[k][i], b=outS[k][i];
+      const xa=inX(k)+nw, xb=outX(k);
+      const d="M"+xa+","+a.y+"L"+xb+","+b.y+"L"+xb+","+(b.y+b.h)+"L"+xa+","+(a.y+a.h)+"Z";
+      const poly=el("path",{d,fill:COL[i],stroke:"none"});
+      poly.style.cursor="crosshair";
+      const sIn=SK.inV[k-1][i]/SK.totals[k-1]*100, sOut=SK.outV[k][i]/SK.totals[k]*100;
+      poly.addEventListener("mousemove",e=>{
+        skTip.show(`<div class="t-h">รอยต่อขอบเขต ปี ${YEARS[k]}</div>`+
+          row(i,TH[i],"")+
+          `<div class="t-r"><span class="l">ปลายทางคู่ ${YEARS[k-1]}→${YEARS[k]}</span><span class="v">${sIn.toFixed(2)}%</span></div>`+
+          `<div class="t-r"><span class="l">ต้นทางคู่ ${YEARS[k]}→${YEARS[k+1]}</span><span class="v">${sOut.toFixed(2)}%</span></div>`+
+          `<div class="t-r" style="margin-top:5px;padding-top:5px;border-top:1px solid var(--rule)"><span class="l">ส่วนต่าง</span><span class="v">${sOut-sIn>=0?"+":"−"}${Math.abs(sOut-sIn).toFixed(2)} จุด</span></div>`,e);
+      });
+      poly.addEventListener("mouseleave",()=>skTip.hide());
+      seams.push({el:poly,i});
+      svg.appendChild(poly);
+    }
+  }
+
+  /* ---- node bars ---- */
+  function bar(k,i,side,st){
+    const n=st[i], x=side==="out"?outX(k):inX(k);
+    const r=el("rect",{x,y:n.y,width:nw,height:Math.max(1.2,n.h),fill:COL[i],rx:1.5});
+    r.style.cursor="crosshair";
+    const val=side==="out"?SK.outV[k][i]:SK.inV[k-1][i];
+    const tot=side==="out"?SK.totals[k]:SK.totals[k-1];
+    r.addEventListener("mousemove",e=>{
+      skTip.show(`<div class="t-h">${TH[i]} · ปี ${YEARS[k]}</div>`+
+        `<div class="t-r"><span class="l">${side==="out"?"ต้นทางของคู่ปีถัดไป":"ปลายทางของคู่ปีก่อน"}</span><span class="v">${fmt(val)} ไร่</span></div>`+
+        `<div class="t-r"><span class="l">สัดส่วนของปีนั้น</span><span class="v">${(val/tot*100).toFixed(2)}%</span></div>`,e);
+    });
+    r.addEventListener("mouseleave",()=>skTip.hide());
+    nodes.push({el:r,i});
+    svg.appendChild(r);
+  }
+  for(let k=0;k<nCol;k++){
+    for(let i=0;i<N;i++){
+      if(inS[k])  bar(k,i,"in",inS[k]);
+      if(outS[k]) bar(k,i,"out",outS[k]);
+    }
+  }
+
+  /* ---- year labels + seam flags ---- */
+  for(let k=0;k<nCol;k++){
+    const cx = k===0 ? outX(0)+nw/2 : (k===nCol-1 ? inX(k)+nw/2 : X(k)+block/2);
+    svg.appendChild(txt(YEARS[k],{x:cx,y:34,"text-anchor":"middle",fill:"var(--ink-2)","font-size":12.5,"font-weight":500,"font-family":"IBM Plex Mono, monospace"}));
+    if(k>=1&&k<=8){
+      let worst=0;
+      for(let i=0;i<N;i++) worst=Math.max(worst,Math.abs(SK.outV[k][i]/SK.totals[k]*100-SK.inV[k-1][i]/SK.totals[k-1]*100));
+      if(worst>=2){
+        svg.appendChild(el("circle",{cx,cy:46,r:3.2,fill:"none",stroke:"var(--ink-3)","stroke-width":1.4}));
+        const hit=el("circle",{cx,cy:46,r:11,fill:"transparent"});
+        hit.style.cursor="crosshair";
+        hit.addEventListener("mousemove",e=>skTip.show(
+          `<div class="t-h">รอยต่อขอบเขต ปี ${YEARS[k]}</div>`+
+          `<div class="t-r"><span class="l">ส่วนต่างสูงสุด</span><span class="v">${worst.toFixed(1)} จุด</span></div>`+
+          `<div class="t-r"><span class="l">สาเหตุ</span><span class="v">ขอบเขตคนละชุด</span></div>`,e));
+        hit.addEventListener("mouseleave",()=>skTip.hide());
+        svg.appendChild(hit);
+      }
+    }
+  }
+
+  /* ---- crop labels on both ends (one line each: name + share) ---- */
+  const endLabel=(x,y,anchor,name,pct)=>{
+    const t=el("text",{x,y,"text-anchor":anchor,"font-size":12.5,"font-weight":600,fill:"var(--ink)"});
+    const a=el("tspan"); a.textContent=name; t.appendChild(a);
+    const b=el("tspan",{fill:"var(--ink-3)","font-weight":400,"font-size":10.5,"font-family":"IBM Plex Mono, monospace"});
+    b.textContent="  "+pct.toFixed(1)+"%"; t.appendChild(b);
+    svg.appendChild(t);
+  };
+  for(let i=0;i<N;i++){
+    const a=outS[0][i], b=inS[nCol-1][i];
+    endLabel(outX(0)-11, a.y+a.h/2+4.5, "end", TH[i], SK.outV[0][i]/SK.totals[0]*100);
+    endLabel(inX(nCol-1)+nw+11, b.y+b.h/2+4.5, "start", TH[i], SK.inV[nCol-2][i]/SK.totals[nCol-2]*100);
+  }
+
+  paintSankey(ribbons,seams,nodes);
+}
+
+function paintSankey(ribbons,seams,nodes){
+  const f=skFocus;
+  ribbons.forEach(r=>{
+    const hidden = skMode==="chg" && r.same;
+    const dim = f>=0 && r.i!==f && r.j!==f;
+    r.el.setAttribute("opacity", hidden ? 0 : (dim ? 0.05 : (r.same ? 0.18 : 0.62)));
+    r.el.style.pointerEvents = hidden ? "none" : "auto";
+  });
+  seams.forEach(s=>{
+    const dim = f>=0 && s.i!==f;
+    s.el.setAttribute("opacity", dim ? 0.05 : 0.32);
+  });
+  nodes.forEach(n=>n.el.setAttribute("opacity", (f>=0 && n.i!==f) ? 0.25 : 1));
+}
+
+(function(){
+  const focusCtl=document.getElementById("ctl-sk-focus");
+  const mkF=(idx,lab)=>{
+    const b=document.createElement("button");
+    b.type="button"; b.textContent=lab; b.setAttribute("aria-pressed",String(idx===skFocus));
+    b.style.fontFamily='"IBM Plex Sans Thai", sans-serif';
+    b.addEventListener("click",()=>{
+      skFocus = (skFocus===idx) ? -1 : idx;
+      focusCtl.querySelectorAll("button").forEach((o,n)=>o.setAttribute("aria-pressed",String(n-1===skFocus)));
+      drawSankey();
+    });
+    focusCtl.appendChild(b);
+  };
+  mkF(-1,"ทั้งหมด");
+  TH.forEach((t,i)=>mkF(i,t));
+
+  document.querySelectorAll('button[data-sk-mode]').forEach(b=>{
+    b.addEventListener("click",()=>{
+      skMode=b.dataset.skMode;
+      document.querySelectorAll('button[data-sk-mode]').forEach(o=>o.setAttribute("aria-pressed",String(o===b)));
+      drawSankey();
+    });
+  });
+  drawSankey();
+})();
+
+/* ================= tables ================= */
+(function(){
+  const t=document.getElementById("tbl-year");
+  let h="<thead><tr><th>ปี</th>"+TH.map(n=>`<th>${n}</th>`).join("")+"<th>รวม</th></tr></thead><tbody>";
+  YEARS.forEach((yr,k)=>{
+    h+=`<tr><td>${yr}</td>`+SERIES[k].map(v=>`<td>${fmt(v)}</td>`).join("")+`<td>${fmt(TOTALS[k])}</td></tr>`;
+  });
+  h+="</tbody><tfoot><tr><td>เปลี่ยนแปลง 2015→2024</td>"+
+    DATA.crops.map((_,i)=>{ const d=SERIES[9][i]-SERIES[0][i];
+      return `<td class="${d>=0?'up':'down'}">${d>=0?"+":"−"}${fmt(Math.abs(d))}</td>`; }).join("")+
+    (()=>{ const d=TOTALS[9]-TOTALS[0];
+      return `<td class="${d>=0?'up':'down'}">${d>=0?"+":"−"}${fmt(Math.abs(d))}</td>`; })()+
+    "</tr></tfoot>";
+  t.insertAdjacentHTML("beforeend",h);
+})();
+(function(){
+  const t=document.getElementById("tbl-mat");
+  let h="<thead><tr><th>ต้นทาง \\ ปลายทาง</th>"+TH.map(n=>`<th>${n}</th>`).join("")+"<th>รวมต้นทาง</th><th>อัตราคงสภาพ</th></tr></thead><tbody>";
+  for(let i=0;i<N;i++){
+    const ft=DATA.agg[i].reduce((a,b)=>a+b,0);
+    h+=`<tr><td><span class="crop-cell"><span class="swatch" style="--c:${COL[i]}"></span>${TH[i]}</span></td>`+
+      DATA.agg[i].map((v,j)=>`<td class="${i===j?'diag':''}">${fmt(v)}</td>`).join("")+
+      `<td>${fmt(ft)}</td><td>${(DATA.agg[i][i]/ft*100).toFixed(2)}%</td></tr>`;
+  }
+  h+="</tbody><tfoot><tr><td>รวมปลายทาง</td>"+
+    TH.map((_,j)=>`<td>${fmt(DATA.agg.reduce((a,r)=>a+r[j],0))}</td>`).join("")+
+    `<td>${fmt(DATA.agg.flat().reduce((a,b)=>a+b,0))}</td><td>—</td></tr></tfoot>`;
+  t.insertAdjacentHTML("beforeend",h);
+})();
+</script>
+
+<script>
+/* ---------- theme control (auto / light / dark), remembered per browser ---------- */
+(function(){
+  var seg=document.getElementById("theme-seg");
+  var root=document.documentElement;
+  var saved=null;
+  try{ saved=localStorage.getItem("cc-theme"); }catch(e){}
+  function apply(v){
+    if(v==="light"||v==="dark") root.setAttribute("data-theme",v);
+    else root.removeAttribute("data-theme");
+    seg.querySelectorAll("button").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.dataset.themeSet===(v||"auto")));
+    });
+    try{ localStorage.setItem("cc-theme", v||"auto"); }catch(e){}
+  }
+  seg.addEventListener("click",function(e){
+    var b=e.target.closest("button[data-theme-set]"); if(b) apply(b.dataset.themeSet);
+  });
+  apply(saved==="light"||saved==="dark"?saved:"auto");
+})();
+
+/* ---------- CSV export ---------- */
+(function(){
+  var toast=document.createElement("div");
+  toast.className="toast"; toast.setAttribute("role","status"); document.body.appendChild(toast);
+  var tId;
+  function say(msg){
+    toast.textContent=msg; toast.classList.add("on");
+    clearTimeout(tId); tId=setTimeout(function(){ toast.classList.remove("on"); },2600);
+  }
+  function save(name, rows){
+    var csv="﻿"+rows.map(function(r){
+      return r.map(function(c){
+        var s=String(c);
+        return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s;
+      }).join(",");
+    }).join("\r\n");
+    var blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url; a.download=name; document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); },1500);
+    say("บันทึกไฟล์ "+name+" แล้ว");
+  }
+
+  document.getElementById("dl-year").addEventListener("click",function(){
+    var rows=[["year"].concat(TH).concat(["total_rai"])];
+    YEARS.forEach(function(y,k){
+      rows.push([y].concat(SERIES[k].map(Math.round)).concat([Math.round(TOTALS[k])]));
+    });
+    rows.push(["change_2015_2024"]
+      .concat(DATA.crops.map(function(_,i){ return Math.round(SERIES[9][i]-SERIES[0][i]); }))
+      .concat([Math.round(TOTALS[9]-TOTALS[0])]));
+    save("crop_area_by_year_2015_2024_rai.csv",rows);
+  });
+
+  document.getElementById("dl-mat").addEventListener("click",function(){
+    var rows=[["period","from_crop","to_crop","area_rai"]];
+    DATA.pairs.forEach(function(p){
+      for(var i=0;i<N;i++) for(var j=0;j<N;j++)
+        if(p.m[i][j]>0) rows.push([p.y0+"-"+p.y1,TH[i],TH[j],Math.round(p.m[i][j])]);
+    });
+    for(var i=0;i<N;i++) for(var j=0;j<N;j++)
+      if(DATA.agg[i][j]>0) rows.push(["2015-2024_total",TH[i],TH[j],Math.round(DATA.agg[i][j])]);
+    save("crop_transition_matrix_2015_2024_rai.csv",rows);
+  });
+
+  document.getElementById("do-print").addEventListener("click",function(){ window.print(); });
+})();
+</script>
+</body>
+</html>

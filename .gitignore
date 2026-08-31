@@ -1,0 +1,25 @@
+# Source rasters and their ArcGIS/GDAL sidecars live outside this repo and must
+# never be committed - a single .tif is ~570 MB.
+*.tif
+*.tiff
+*.ovr
+*.aux.xml
+*.vat.dbf
+*.vat.cpg
+*.dbf
+*.cpg
+*.lock
+*.sr.lock
+
+# OS and editor cruft
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
